@@ -33,7 +33,7 @@ Develop SQL-based analytics to deliver detailed insights intor
 These insights empowers stakeholders with key business metrics, enabling strategic decision-making
 
 ## 🪪Licence
-This project is licensed under the [MIT License)(LICENSE). You are free to use, modify, and share this project with proper attribution.
+This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and share this project with proper attribution.
 
 ## About Me
 Heyy there, This is **Meet**, A data enthusiast and a student of masters in data science at bicocca universitiy and someone who likes to get his hands on data and business.
