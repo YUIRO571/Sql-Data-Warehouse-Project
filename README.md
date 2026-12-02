@@ -7,6 +7,9 @@ This project demonstrates a comprehensive data warehousing and analytical soluti
 
 ## 🚀 Project Requirements
 
+## Project blueprint notion
+   https://app.notion.com/p/SQL-Data-Warehouse-Project-cfb4b999a4e183d1aeee018cdc4d2277
+
 ## Building Data Warehouse (Data Engineering)
 
 ## Objective
