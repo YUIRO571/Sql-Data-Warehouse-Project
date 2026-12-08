@@ -1,0 +1,109 @@
+/*
+===============================================================================
+DDL Script: Create Gold Views
+===============================================================================
+Script Purpose:
+    This script creates views for the Gold layer in the data warehouse. 
+    The Gold layer represents the final dimension and fact tables (Star Schema)
+
+    Each view performs transformations and combines data from the Silver layer 
+    to produce a clean, enriched, and business-ready dataset.
+
+Usage:
+    - These views can be queried directly for analytics and reporting.
+===============================================================================
+*/
+
+
+USE datawarehouse;
+GO
+
+PRINT '==============================';
+PRINT 'Create Dimension: gold.dim_customers';
+PRINT '==============================';
+
+if object_id ('gold.dim_customers', 'V') is not null
+DROP VIEW gold.dim_customers;
+GO
+
+CREATE OR ALTER VIEW gold.dim_customers
+AS
+SELECT
+    c.cust_id AS customer_key,
+    c.cst_key AS customer_number,
+    c.cst_firstname AS first_name,
+    c.cst_lastname AS last_name,
+    l.CNTRY AS country,
+    c.cst_marital_status AS marital_status,
+    CASE
+        WHEN UPPER(TRIM(c.cst_gndr)) IN ('F', 'FEMALE') THEN 'Female'
+        WHEN UPPER(TRIM(c.cst_gndr)) IN ('M', 'MALE') THEN 'Male'
+        WHEN UPPER(TRIM(e.GEN)) IN ('F', 'FEMALE') THEN 'Female'
+        WHEN UPPER(TRIM(e.GEN)) IN ('M', 'MALE') THEN 'Male'
+        ELSE 'n/a'
+    END AS gender,
+    e.BDATE AS birthdate,
+    c.cst_create_date AS create_date
+FROM silver.crm_cust_info AS c
+LEFT JOIN silver.erp_CUST_AZ12 AS e
+    ON c.cst_key = e.CID
+LEFT JOIN silver.erp_LOC_A101 AS l
+    ON c.cst_key = l.CID;
+GO
+
+
+PRINT '==============================';
+PRINT 'Create Dimension: gold.dim_products';
+PRINT '==============================';
+
+if object_id ('gold.dim_products', 'V') is not null
+DROP VIEW gold.dim_products;
+GO
+
+CREATE OR ALTER VIEW gold.dim_products
+AS
+SELECT
+    p.prd_id AS product_key,
+    p.prd_key AS product_number,
+    p.prd_nm AS product_name,
+    p.cat_id AS category_id,
+    cat.CAT AS category,
+    cat.SUBCAT AS subcategory,
+    cat.MAINTENANCE AS maintenance,
+    p.prd_cost AS cost,
+    p.prd_line AS product_line,
+    p.prd_start_dt AS start_date
+FROM silver.crm_prd_info AS p
+LEFT JOIN silver.erp_PX_CAT_G1V2 AS cat
+    ON p.cat_id = cat.ID
+WHERE p.prd_end_dt IS NULL;
+GO
+
+PRINT '==============================';
+PRINT 'Create Fact Table: gold.fact_sales';
+PRINT '==============================';
+
+if object_id ('gold.fact_sales', 'V') is not null
+DROP VIEW gold.fact_sales;
+GO
+
+CREATE OR ALTER VIEW gold.fact_sales
+AS
+SELECT
+    s.sls_ord_num AS order_number,
+    c.customer_key,
+    p.product_key,
+    s.sls_order_dt AS order_date,
+    s.sls_ship_dt AS ship_date,
+    s.sls_due_dt AS due_date,
+    s.sls_sales AS sales_amount,
+    s.sls_quantity AS quantity,
+    s.sls_price AS unit_price
+FROM silver.crm_sales_details AS s
+LEFT JOIN gold.dim_customers AS c
+    ON s.sls_cust_id = c.customer_key
+LEFT JOIN gold.dim_products AS p
+    ON s.sls_prd_key = p.product_number;
+GO
+
+
