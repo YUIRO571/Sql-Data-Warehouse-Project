@@ -37,6 +37,10 @@ Everything is for Free!
 
 ---
 
+## High-Level Architecture
+
+![High-level architecture](Docs/data_architecture.png)
+
 ## 🚀 Project Requirements
 
 ### Building the Data Warehouse (Data Engineering)
