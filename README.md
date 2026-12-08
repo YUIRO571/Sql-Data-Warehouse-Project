@@ -35,12 +35,6 @@ Everything is for Free!
 - **[Notion](https://www.notion.so/)**: All-in-one tool for project management and organization.
 - **My Notion roadmap**:[Notion](https://app.notion.com/p/SQL-Data-Warehouse-Project-cfb4b999a4e183d1aeee018cdc4d2277)
 
----
-
-## High-Level Architecture
-
-![High-level architecture](Docs/data_architecture.png)
-
 ## 🚀 Project Requirements
 
 ### Building the Data Warehouse (Data Engineering)
@@ -74,7 +68,7 @@ These insights empower stakeholders with key business metrics, enabling strategi
 
 The data architecture for this project follows Medallion Architecture **Bronze**, **Silver**, and **Gold** layers:
 
-![High Level Architecture](docs/data_architecture.png)
+![High Level Architecture](Docs/data_architecture.png)
 
 1. **Bronze Layer**: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database.
 2. **Silver Layer**: This layer includes data cleansing, standardization, and normalization processes to prepare data for analysis.
