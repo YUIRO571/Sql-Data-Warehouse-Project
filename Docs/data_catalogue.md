@@ -59,6 +59,4 @@ The Gold Layer is the business-level data representation, structured to support 
 | sales_amount    | INT           | The total monetary value of the sale for the line item, in whole currency units (e.g., 25).   |
 | quantity        | INT           | The number of units of the product ordered for the line item (e.g., 1).                       |
 | price           | INT           | The price per unit of the product for the line item, in whole currency units (e.g., 25).      |
-```[cite: 25, 26, 27, 28]
 
-Once pushed, opening `docs/data_catalog.md` on GitHub will display the exact formatted tables shown in the video, and you can also link to it from your main `README.md` with `[Data Catalog](docs/data_catalog.md)`.
